@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" class="sl-theme-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Layout - Shoelace & jQuery</title>
+
+    <!-- Shoelace CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.15.0/cdn/themes/dark.css" />
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Shoelace JS -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.15.0/cdn/shoelace.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar-container">
+            <div class="sidebar-header">
+                <sl-avatar label="App Logo"><sl-icon name="building" slot="icon"></sl-icon></sl-avatar>
+                <span class="app-name">App-Like</span>
+            </div>
+            <nav class="sidebar-nav">
+                <sl-tree>
+                    <!-- AULA VIRTUAL -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="mortarboard" slot="icon"></sl-icon> AULA VIRTUAL
+                        <sl-tree-item><sl-icon name="diagram-3" slot="icon"></sl-icon> <a href="#view-academic-structure">Estructura Académica</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-earmark-text" slot="icon"></sl-icon> <a href="#view-reports-1">Reportes 1</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-earmark-text" slot="icon"></sl-icon> <a href="#view-reports-2">Reportes 2</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- SIDIFICA -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="archive" slot="icon"></sl-icon> SIDIFICA
+                        <sl-tree-item expanded>
+                            <sl-icon name="people" slot="icon"></sl-icon> Gestión administrador
+                            <sl-tree-item><sl-icon name="person-badge" slot="icon"></sl-icon> <a href="#view-managed">Administrados</a></sl-tree-item>
+                            <sl-tree-item><sl-icon name="person-lines-fill" slot="icon"></sl-icon> <a href="#view-profile">Perfil</a></sl-tree-item>
+                            <sl-tree-item expanded>
+                                <sl-icon name="collection" slot="icon"></sl-icon> Fases
+                                <sl-tree-item><sl-icon name="1-circle" slot="icon"></sl-icon> <a href="#view-phase-1">Admisión (Fase 1)</a></sl-tree-item>
+                                <sl-tree-item><sl-icon name="2-circle" slot="icon"></sl-icon> <a href="#view-phase-2">Pre Selección (Fase 2)</a></sl-tree-item>
+                                <sl-tree-item><sl-icon name="3-circle" slot="icon"></sl-icon> <a href="#view-phase-3">Finalista (Fase 3)</a></sl-tree-item>
+                            </sl-tree-item>
+                        </sl-tree-item>
+                        <sl-tree-item><sl-icon name="tools" slot="icon"></sl-icon> <a href="#view-maintenance">Mantenimientos</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-text" slot="icon"></sl-icon> <a href="#view-application-report">Reporte de postulación</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- REPORTES AULA -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="bar-chart" slot="icon"></sl-icon> Reportes Aula
+                        <sl-tree-item><sl-icon name="clipboard-data" slot="icon"></sl-icon> <a href="#view-strategy-report">Reporte de estrategías</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="chat-dots" slot="icon"></sl-icon> <a href="#view-forum-report">Reporte de foros</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- CONFIGURACION -->
+                    <sl-tree-item><sl-icon name="gear" slot="icon"></sl-icon> <a href="#view-config">Configuración</a></sl-tree-item>
+                </sl-tree>
+            </nav>
+        </aside>
+
+        <!-- Mobile Sidebar (Drawer) -->
+        <sl-drawer label="Menu" class="mobile-sidebar">
+             <nav class="sidebar-nav">
+                <sl-tree>
+                    <!-- AULA VIRTUAL -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="mortarboard" slot="icon"></sl-icon> AULA VIRTUAL
+                        <sl-tree-item><sl-icon name="diagram-3" slot="icon"></sl-icon> <a href="#view-academic-structure">Estructura Académica</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-earmark-text" slot="icon"></sl-icon> <a href="#view-reports-1">Reportes 1</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-earmark-text" slot="icon"></sl-icon> <a href="#view-reports-2">Reportes 2</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- SIDIFICA -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="archive" slot="icon"></sl-icon> SIDIFICA
+                        <sl-tree-item expanded>
+                            <sl-icon name="people" slot="icon"></sl-icon> Gestión administrador
+                            <sl-tree-item><sl-icon name="person-badge" slot="icon"></sl-icon> <a href="#view-managed">Administrados</a></sl-tree-item>
+                            <sl-tree-item><sl-icon name="person-lines-fill" slot="icon"></sl-icon> <a href="#view-profile">Perfil</a></sl-tree-item>
+                            <sl-tree-item expanded>
+                                <sl-icon name="collection" slot="icon"></sl-icon> Fases
+                                <sl-tree-item><sl-icon name="1-circle" slot="icon"></sl-icon> <a href="#view-phase-1">Admisión (Fase 1)</a></sl-tree-item>
+                                <sl-tree-item><sl-icon name="2-circle" slot="icon"></sl-icon> <a href="#view-phase-2">Pre Selección (Fase 2)</a></sl-tree-item>
+                                <sl-tree-item><sl-icon name="3-circle" slot="icon"></sl-icon> <a href="#view-phase-3">Finalista (Fase 3)</a></sl-tree-item>
+                            </sl-tree-item>
+                        </sl-tree-item>
+                        <sl-tree-item><sl-icon name="tools" slot="icon"></sl-icon> <a href="#view-maintenance">Mantenimientos</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="file-text" slot="icon"></sl-icon> <a href="#view-application-report">Reporte de postulación</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- REPORTES AULA -->
+                    <sl-tree-item expanded>
+                        <sl-icon name="bar-chart" slot="icon"></sl-icon> Reportes Aula
+                        <sl-tree-item><sl-icon name="clipboard-data" slot="icon"></sl-icon> <a href="#view-strategy-report">Reporte de estrategías</a></sl-tree-item>
+                        <sl-tree-item><sl-icon name="chat-dots" slot="icon"></sl-icon> <a href="#view-forum-report">Reporte de foros</a></sl-tree-item>
+                    </sl-tree-item>
+                    <!-- CONFIGURACION -->
+                    <sl-tree-item><sl-icon name="gear" slot="icon"></sl-icon> <a href="#view-config">Configuración</a></sl-tree-item>
+                </sl-tree>
+            </nav>
+        </sl-drawer>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-start">
+                    <sl-icon-button name="list" class="mobile-menu-button" label="Toggle Menu"></sl-icon-button>
+                    <div class="header-title-container">
+                        <h2 class="header-title">Home</h2>
+                        <sl-breadcrumb class="main-breadcrumb">
+                            <sl-breadcrumb-item>Home</sl-breadcrumb-item>
+                        </sl-breadcrumb>
+                    </div>
+                </div>
+
+                <div class="header-end">
+                    <!-- Theme Switch -->
+                    <sl-switch title="Toggle Dark Mode">
+                        <sl-icon name="moon-stars" slot="checked-icon"></sl-icon>
+                        <sl-icon name="brightness-high" slot="unchecked-icon"></sl-icon>
+                    </sl-switch>
+
+                    <!-- Notifications Dropdown -->
+                    <sl-dropdown distance="10">
+                        <sl-button slot="trigger" circle>
+                            <sl-icon name="bell" label="Notifications"></sl-icon>
+                            <sl-badge pill pulse>3</sl-badge>
+                        </sl-button>
+                        <sl-menu>
+                            <sl-menu-item>
+                                Notificación 1
+                                <div slot="suffix"><small>Hace 2 min</small></div>
+                            </sl-menu-item>
+                            <sl-menu-item>
+                                Notificación 2
+                                <div slot="suffix"><small>Hace 1 hora</small></div>
+                            </sl-menu-item>
+                             <sl-menu-item>
+                                Notificación 3
+                                <div slot="suffix"><small>Ayer</small></div>
+                            </sl-menu-item>
+                            <sl-divider></sl-divider>
+                            <sl-menu-item>Ver todas</sl-menu-item>
+                        </sl-menu>
+                    </sl-dropdown>
+
+                    <!-- User Profile Dropdown -->
+                    <sl-dropdown distance="10">
+                        <sl-avatar slot="trigger" image="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y" alt="User Avatar"></sl-avatar>
+                        <sl-menu>
+                            <sl-menu-label>John Doe</sl-menu-label>
+                            <sl-menu-item>
+                                <sl-icon name="person-circle" slot="prefix"></sl-icon> Ver Perfil
+                            </sl-menu-item>
+                             <sl-menu-item>
+                                <sl-icon name="gear" slot="prefix"></sl-icon> Preferencias
+                            </sl-menu-item>
+                            <sl-menu-item>
+                                <sl-icon name="question-circle" slot="prefix"></sl-icon> Ayuda
+                            </sl-menu-item>
+                            <sl-divider></sl-divider>
+                            <sl-menu-item>
+                                <sl-icon name="box-arrow-right" slot="prefix"></sl-icon> Cerrar Sesión
+                            </sl-menu-item>
+                        </sl-menu>
+                    </sl-dropdown>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="content">
+                <!-- Home View (Default) -->
+                <div id="view-home" class="content-view">
+                    <sl-card class="card-header">
+                        <div slot="header">
+                            <h3 class="sl-card-title">Bienvenido al Panel de Administración</h3>
+                            <sl-icon name="house" style="font-size: 24px;"></sl-icon>
+                        </div>
+                        <p>Selecciona una opción del menú de la izquierda para comenzar. Este es el panel de contenido principal. El contenido se cargará aquí dinámicamente usando jQuery.</p>
+                    </sl-card>
+                </div>
+
+                <!-- Placeholder Views -->
+                <div id="view-academic-structure" class="content-view hidden"></div>
+                <div id="view-reports-1" class="content-view hidden"></div>
+                <div id="view-reports-2" class="content-view hidden"></div>
+                <div id="view-managed" class="content-view hidden"></div>
+
+                <!-- Perfil View (Form Example) -->
+                <div id="view-profile" class="content-view hidden">
+                     <sl-card class="card-form">
+                        <div slot="header">Editar Perfil</div>
+                        <form>
+                            <sl-input label="Nombre de Usuario" placeholder="e.g., jdoe" value="John Doe"></sl-input>
+                            <br>
+                            <sl-input type="email" label="Email" placeholder="email@ejemplo.com" value="john.doe@example.com"></sl-input>
+                            <br>
+                            <sl-select label="Rol" value="admin">
+                                <sl-option value="admin">Administrador</sl-option>
+                                <sl-option value="user">Usuario</sl-option>
+                                <sl-option value="guest">Invitado</sl-option>
+                            </sl-select>
+                            <br>
+                            <sl-button type="submit" variant="primary">Guardar Cambios</sl-button>
+                        </form>
+                    </sl-card>
+                </div>
+
+                <!-- Fases Views (Card Examples) -->
+                <div id="view-phase-1" class="content-view hidden">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+                        <sl-card class="card-basic">
+                            <div slot="header">Admisión - Postulante #1</div>
+                            <strong>Juan Pérez</strong><br>
+                            <small>Estado: Recibido</small>
+                            <div slot="footer">
+                                <sl-button variant="primary" size="small">Ver Detalles</sl-button>
+                            </div>
+                        </sl-card>
+                        <sl-card class="card-basic">
+                            <div slot="header">Admisión - Postulante #2</div>
+                             <strong>Maria García</strong><br>
+                            <small>Estado: En Revisión</small>
+                            <div slot="footer">
+                                <sl-button variant="primary" size="small">Ver Detalles</sl-button>
+                            </div>
+                        </sl-card>
+                    </div>
+                </div>
+                <div id="view-phase-2" class="content-view hidden"></div>
+                <div id="view-phase-3" class="content-view hidden"></div>
+                <div id="view-maintenance" class="content-view hidden"></div>
+                <div id="view-application-report" class="content-view hidden"></div>
+                <div id="view-strategy-report" class="content-view hidden"></div>
+                <div id="view-forum-report" class="content-view hidden"></div>
+                <div id="view-config" class="content-view hidden"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

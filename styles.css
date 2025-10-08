@@ -1,0 +1,128 @@
+/* Global styles and Shoelace variable overrides */
+:root {
+    --header-height: 64px;
+    --sidebar-width: 280px;
+    --sidebar-width-collapsed: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--sl-font-sans);
+    background-color: var(--sl-color-neutral-1000);
+    color: var(--sl-color-neutral-0);
+}
+
+/* Main layout containers */
+.app-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar-container {
+    flex-shrink: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--sl-color-neutral-950);
+    transition: width 0.3s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid var(--sl-color-neutral-800);
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sl-spacing-medium);
+    height: var(--header-height);
+    background-color: var(--sl-color-neutral-900);
+    border-bottom: 1px solid var(--sl-color-neutral-800);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.content {
+    flex-grow: 1;
+    padding: var(--sl-spacing-large);
+    overflow-y: auto;
+}
+
+/* Sidebar specific styles */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: var(--sl-spacing-medium);
+    gap: var(--sl-spacing-medium);
+    height: var(--header-height);
+    box-sizing: border-box;
+}
+
+.sidebar-header .app-name {
+    font-size: var(--sl-font-size-large);
+    font-weight: var(--sl-font-weight-bold);
+    white-space: nowrap;
+}
+
+.sidebar-nav sl-tree-item::part(label) {
+    font-size: var(--sl-font-size-medium);
+}
+
+/* Header specific styles */
+.header-start, .header-end {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-spacing-medium);
+}
+
+.header-title {
+    font-size: var(--sl-font-size-xlarge);
+    font-weight: var(--sl-font-weight-semibold);
+    margin-left: var(--sl-spacing-medium);
+}
+
+/* Mobile responsiveness */
+.mobile-menu-button {
+    display: none; /* Hidden by default on desktop */
+    font-size: var(--sl-font-size-2x-large);
+}
+
+@media (max-width: 992px) {
+    .sidebar-container {
+        display: none; /* Hide sidebar on mobile, will use sl-drawer */
+    }
+
+    .mobile-menu-button {
+        display: inline-flex; /* Show hamburger button */
+    }
+}
+
+/* Helper classes */
+.hidden {
+    display: none;
+}
+
+/* Custom styles for Shoelace components */
+sl-tree-item[active]::part(item) {
+    background-color: var(--sl-color-primary-600);
+    color: var(--sl-color-neutral-0);
+}
+sl-tree-item[active]::part(label) a {
+    color: var(--sl-color-neutral-0);
+}
+
+sl-tree-item a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+}
